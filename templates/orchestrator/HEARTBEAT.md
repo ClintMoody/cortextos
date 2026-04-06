@@ -86,11 +86,12 @@ Full reference: `.claude/skills/memory/SKILL.md`
 
 ```bash
 TODAY=$(date -u +%Y-%m-%d)
+LOCAL_TIME=$(date +'%-I:%M %p %Z' 2>/dev/null || date)
 MEMORY_DIR="$(pwd)/memory"
 mkdir -p "$MEMORY_DIR"
 cat >> "$MEMORY_DIR/$TODAY.md" << MEMORY
 
-## Heartbeat Update - $(date -u +%H:%M)
+## Heartbeat Update - $(date -u +%H:%M UTC) / $LOCAL_TIME
 - WORKING ON: <task_id or "none">
 - Status: <healthy/working/blocked>
 - Inbox: <N messages processed>
